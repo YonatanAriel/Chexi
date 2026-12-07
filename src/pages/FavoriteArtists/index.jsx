@@ -25,10 +25,12 @@ function FavoriteArtists({ setSongs, libraryWidth, screenWidth }) {
 
   const options = {
     method: "GET",
-    // Absolute URL: axios' default baseURL (the chexi-server API) must not
-    // be prepended to this same-origin Netlify Function path.
-    url: `${window.location.origin}/.netlify/functions/yt-search`,
+    url: "https://yt-api.p.rapidapi.com/search?query=QUERY&type=video&sort=relevance",
     params: { query: currentArtist.artistName },
+    headers: {
+      "x-rapidapi-key": "8be7d08215msh45d28e3d9c633e3p109efajsn0dad38837480",
+      "x-rapidapi-host": "yt-api.p.rapidapi.com",
+    },
   };
   useEffect(() => {
     async function fetchData() {
