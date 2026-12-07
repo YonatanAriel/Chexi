@@ -8,26 +8,12 @@ function AddArtist({ setShowPopup }) {
   const [fetchArtistImgRetryCount, setFetchArtistImgRetryCount] = useState(0);
   const maxFetchArtistImgRetryCount = 3;
   const inputRef = useRef(null);
-  // const options = {
-  //   method: "GET",
-  //   url: "https://simple-youtube-search.p.rapidapi.com/search",
-  //   params: {
-  //     safesearch: "false",
-  //   },
-  //   headers: {
-  //     "X-RapidAPI-Key": "8be7d08215msh45d28e3d9c633e3p109efajsn0dad38837480",
-  //     "X-RapidAPI-Host": "simple-youtube-search.p.rapidapi.com",
-  //   },
-  // };
-
   const options = {
     method: "GET",
-    url: "https://yt-api.p.rapidapi.com/search?query=QUERY&type=video&sort=relevance",
+    // Absolute URL: axios' default baseURL (the chexi-server API) must not
+    // be prepended to this same-origin Netlify Function path.
+    url: `${window.location.origin}/.netlify/functions/yt-search`,
     params: {},
-    headers: {
-      "x-rapidapi-key": "8be7d08215msh45d28e3d9c633e3p109efajsn0dad38837480",
-      "x-rapidapi-host": "yt-api.p.rapidapi.com",
-    },
   };
 
   useEffect(() => inputRef.current.focus(), []);
